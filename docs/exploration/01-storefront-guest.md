@@ -20,6 +20,10 @@ Explore the public storefront as a guest customer to understand the catalog, sea
 ## Observations
 
 | # | Area | Action | Observed result | Notes |
+| 1 | Navigation | Clicked "Computers" in top menu | Shows subcategories Desktops, Notebooks, Software; no products listed directly | 
+| 2 | Navigation | Opened Computers > Desktops | 3 products listed; "Sort by" has 6 options |
+| 3 | Navigation | Scrolled down to Popular tags and clicked "nice"; 4 products listed |
+
 | --- | --- | --- | --- | --- |
 
 ## Defect candidates
