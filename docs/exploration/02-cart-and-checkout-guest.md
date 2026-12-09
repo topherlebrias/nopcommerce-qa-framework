@@ -18,6 +18,14 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 
 ## Areas covered
 
+- Product page: fields, quantity validation, shipping estimate
+- Cart: add, update, remove, header count
+- Guest checkout through order confirmation, with Check / Money Order
+- Admin order list and order details
+
+Not covered in this session: registered customer checkout, discount codes, gift cards, product reviews, shipments in detail, order cancellation by the customer.
+
+
 ## Observations
 
 | # | Area | Action | Observed result | Notes |
@@ -58,6 +66,18 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 | 34 | Checkout | Clicked Confirm | Page "Thank you. Your order has been successfully processed!" with Order number 6 and a link to the order details | |
 | 35 | Order | Opened the order details from the confirmation page | Order #6; date 2026-12-09; status Pending; total $3,600.00; Print, PDF invoice and Cancel order buttons; same address and shipping details as the confirm step | |
 | 36 | Order | Looked at the bottom of the order details page | A Re-order button is shown | |
+| 37 | Admin orders | Opened Sales > Orders and found order 6 | Order status Pending; Payment status Pending; Shipping status Not yet shipped; customer name shown; created 12/09/2026 5:07:06 AM; total $3,600.00; View button | Created time differs from the local time of checkout |
+| 38 | Admin orders | Opened order 6 with View | Actions available: Cancel, Change status, Edit order total, Mark as paid | |
+| 39 | Admin orders | Opened the Change status options | Options: pending, processing, complete, cancelled | |
+| 40 | Admin orders | Opened Edit order total | Editable fields: order subtotal, subtotal discount, shipping, payment method additional fee, tax rates, tax, order discount, order total | |
+| 41 | Admin orders | Looked at billing and shipping address sections | All address fields are editable | |
+| 42 | Admin orders | Clicked "View address on Google Maps" on the shipping address | Map opened on a location in Quezon City, not matching the USA address entered at checkout | See Questions |
+| 43 | Admin orders | Looked at the shipping method field | Free-text field; any text can be entered | |
+| 44 | Admin orders | Added a shipment with tracking number and admin comment | Shipment is added | Dummy text used |
+| 45 | Admin orders | Looked for a way to add products | Products from the whole catalog can be added to the order | |
+| 46 | Admin orders | Edited the quantity of Apple MacBook Pro from 2 to 7 | Item quantity changes; the order total does not update automatically | See defect candidate 3 |
+| 47 | Admin orders | Looked for gift wrapping settings | Gift wrapping cannot be edited | |
+| 48 | Admin orders | Looked for a Save or Done button after editing | No such button; changes are saved already when returning to the order list | |
 
 ## Defect candidates
 
@@ -65,6 +85,7 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 | --- | --- | --- | --- | --- |
 | 1 | Shipping estimate accepts invalid zip codes | 1. Open Lenovo IdeaCentre. 2. Open the "Ship to" dialog. 3. Choose Philippines, Metro Manila. 4. Enter "asdsadsad" as zip. 5. Click Apply | Invalid zip code is rejected or flagged (to be confirmed against the documentation) | Shipping options are listed as for a valid zip |
 | 2 | Billing details are lost when going back during checkout | 1. Add a product and start a guest checkout. 2. Fill in the billing address and continue. 3. Click Back. | Entered details are kept for editing (to be confirmed against nopCommerce documentation) | Form is empty |
+| 3 | Order total does not update after editing an item quantity in admin | 1. Open an order in the admin. 2. Change the quantity of the ordered product from 2 to 7. | Order total reflects the new quantity (to be confirmed against documentation) | Order total stays at the original amount |
 
 ## Questions
 - Why do non-numeric and decimal quantities (abc, 2.5, s4) give no message and no change? Is the silent rejection intended?
@@ -78,6 +99,13 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - What exact message does the Credit Card option give for invalid card details, and are there test card numbers that are accepted?
 - Which shipping options are available at checkout, and do they depend on the address?
 - What are the order, payment and shipping statuses after checkout, as seen in the admin?
+- Is the order total supposed to update automatically after editing an item in the admin, and is there a setting that controls it?
+- Why does "View address on Google Maps" open a location in Quezon City for a USA address?
+- Why does the admin show 5:07 AM as the creation time of an order placed around 1:07 PM local time? Is the admin using UTC?
+- Does the shipping status change after a shipment is added, and what changes after "Mark as paid"?
+- Is the shipping method field in the admin meant to be free text?
+
+
 ## Test ideas
 - Quantity 0 removes the item from the cart
 - Negative quantity is rejected with a message
@@ -103,3 +131,10 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - Credit card payment with invalid details is rejected with a message
 - The order contents on the confirm step match the cart
 - Re-order and Cancel order buttons appear on the order details page
+- A guest order appears in the admin order list with status Pending, payment Pending, shipping Not yet shipped
+- Admin can change the order status to processing, complete and cancelled
+- Mark as paid changes the payment status
+- Adding a shipment to an order changes its shipping status
+- Admin can cancel an order
+- Order details in the admin match what the customer saw at checkout (items, addresses, total)
+- Order total in the storefront order details matches the admin
