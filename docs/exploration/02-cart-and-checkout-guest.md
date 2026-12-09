@@ -39,6 +39,13 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 | 15 | Product page | Repeated with zip "1116" and with a 26-digit number | Same four options and prices as row 14 | Result does not change with the zip code |
 | 16 | Product page | Opened Apple MacBook Pro | Price $1,800.00; picture; short description; quantity box with minimum 2 and default 2, editable; buttons: Add to cart, Add to wishlist, Compare, Email a friend; reviews section | |
 | 17 | Product page | Looked at the reviews section on both products | Shows "Was this review helpful? Yes No (0/0)" and "Only registered users can write reviews" | Guests cannot write reviews |
+| 18 | Cart | Clicked Add to cart on Lenovo IdeaCentre | Green bar appears at the top: "The product has been added to your shopping cart", with a link to the cart and an X to close | The bar covers the cart button while it is showing |
+| 19 | Cart | Opened the shopping cart page | Shows SKU LE_IC_600, product image, product name (clickable, opens the product page), price $500.00 and a quantity field | |
+| 20 | Cart | Changed the quantity with the up and down arrows and by typing | Quantity changes and the sub-total updates automatically | |
+| 21 | Cart | Set the quantity to 0 and, separately, pressed the down arrow until 0 | The product disappears from the cart | |
+| 22 | Cart | Added 2 Lenovo IdeaCentre, clicked Continue shopping, then added 2 more of the same product | The cart holds one line with quantity 4 | Same product merges into one line |
+| 23 | Cart | Added Apple MacBook Pro with 12 Lenovo IdeaCentre already in the cart | Header shows Shopping Cart(14): 12 plus 2, the total quantity, not the 2 distinct products | |
+| 24 | Cart | Removed Lenovo IdeaCentre from the cart | Header changes to Shopping Cart(2) | |
 
 ## Defect candidates
 
@@ -51,6 +58,9 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - What exactly happens when the quantity is exactly 10000, and at 10001?
 - Do the shipping options and prices ever change by country, state or zip, or are they fixed in the default setup?
 - Why does the review area show "Was this review helpful? Yes No (0/0)" when no review is visible?
+- Does the quantity change save by itself, or only after clicking an "Update shopping cart" button?
+- Is it by design that the header count shows total quantity (14) and not the number of distinct products (2)?
+- What do the Sub-Total and Total show on the cart page, and do shipping or tax lines appear before checkout?
 ## Test ideas
 - Quantity 0 removes the item from the cart
 - Negative quantity is rejected with a message
@@ -63,3 +73,8 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - Shipping estimate behavior with a valid zip, an invalid zip and an empty zip
 - Product page shows price, quantity box and the four action buttons
 - Guests see the "Only registered users can write reviews" message
+- Adding the same product twice increases the quantity on the existing cart line
+- Cart header count equals the sum of all line quantities
+- Setting a line quantity to 0 removes it
+- Removing a line updates the cart header count
+- Cart sub-total equals the sum of price times quantity for all lines
