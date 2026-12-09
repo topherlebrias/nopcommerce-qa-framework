@@ -46,12 +46,25 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 | 22 | Cart | Added 2 Lenovo IdeaCentre, clicked Continue shopping, then added 2 more of the same product | The cart holds one line with quantity 4 | Same product merges into one line |
 | 23 | Cart | Added Apple MacBook Pro with 12 Lenovo IdeaCentre already in the cart | Header shows Shopping Cart(14): 12 plus 2, the total quantity, not the 2 distinct products | |
 | 24 | Cart | Removed Lenovo IdeaCentre from the cart | Header changes to Shopping Cart(2) | |
+| 25 | Cart | Scrolled to the bottom of the cart page with Apple MacBook Pro in the cart | Shows Sub-Total, Shipping, Tax, Total; terms of service checkbox; Checkout button; Estimate shipping; Request a quote; discount code box with Apply coupon; gift card box with Add gift card; gift wrapping dropdown (Yes/No, default No) | |
+| 26 | Checkout | Clicked Checkout as a guest | Page "Welcome, Please Sign In!" with the option to checkout as guest | |
+| 27 | Checkout | Continued as guest to the billing address step | Form fields: First name*, Last name*, Email*, Company, Country*, State / province, City*, Address 1*, Address 2, Zip / postal code*, Phone number*, Fax number | * marks required fields |
+| 28 | Checkout | Filled only the required fields with dummy values and continued | Moves on to the next step | Dummy values such as "asd" and a phone of "qwe" were accepted |
+| 29 | Checkout | Clicked Back to edit the billing details | The entered details are gone and the form starts empty | See defect candidate 2 |
+| 30 | Checkout | Reached the shipping step | Option shown: Next Day Air ($0.00) | Confirm whether other options were listed |
+| 31 | Checkout | Selected Credit Card with dummy card details | Dummy details not accepted | Record the exact message |
+| 32 | Checkout | Selected Check / Money Order | Page shows mailing instructions: send a check or money order to the address shown, with a note that orders may be held up to 10 days for check clearing | Text is editable from the admin panel |
+| 33 | Checkout | Reached the confirm step | Billing address, payment method, shipping address, shipping method, a product table (SKU, image, name, price, quantity not editable, total), then Sub-Total, Shipping, Tax, Total and a Confirm button | |
+| 34 | Checkout | Clicked Confirm | Page "Thank you. Your order has been successfully processed!" with Order number 6 and a link to the order details | |
+| 35 | Order | Opened the order details from the confirmation page | Order #6; date 2026-12-09; status Pending; total $3,600.00; Print, PDF invoice and Cancel order buttons; same address and shipping details as the confirm step | |
+| 36 | Order | Looked at the bottom of the order details page | A Re-order button is shown | |
 
 ## Defect candidates
 
 | # | Summary | Steps to reproduce | Expected | Actual |
 | --- | --- | --- | --- | --- |
 | 1 | Shipping estimate accepts invalid zip codes | 1. Open Lenovo IdeaCentre. 2. Open the "Ship to" dialog. 3. Choose Philippines, Metro Manila. 4. Enter "asdsadsad" as zip. 5. Click Apply | Invalid zip code is rejected or flagged (to be confirmed against the documentation) | Shipping options are listed as for a valid zip |
+| 2 | Billing details are lost when going back during checkout | 1. Add a product and start a guest checkout. 2. Fill in the billing address and continue. 3. Click Back. | Entered details are kept for editing (to be confirmed against nopCommerce documentation) | Form is empty |
 
 ## Questions
 - Why do non-numeric and decimal quantities (abc, 2.5, s4) give no message and no change? Is the silent rejection intended?
@@ -61,6 +74,10 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - Does the quantity change save by itself, or only after clicking an "Update shopping cart" button?
 - Is it by design that the header count shows total quantity (14) and not the number of distinct products (2)?
 - What do the Sub-Total and Total show on the cart page, and do shipping or tax lines appear before checkout?
+- Is it by design that the billing form accepts clearly invalid values such as letters in the phone number and an arbitrary country-state combination?
+- What exact message does the Credit Card option give for invalid card details, and are there test card numbers that are accepted?
+- Which shipping options are available at checkout, and do they depend on the address?
+- What are the order, payment and shipping statuses after checkout, as seen in the admin?
 ## Test ideas
 - Quantity 0 removes the item from the cart
 - Negative quantity is rejected with a message
@@ -78,3 +95,11 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 - Setting a line quantity to 0 removes it
 - Removing a line updates the cart header count
 - Cart sub-total equals the sum of price times quantity for all lines
+- Guest can complete checkout from cart to order confirmation with Check / Money Order
+- Order total equals the sum of price times quantity plus shipping and tax
+- Required billing fields (marked *) block the checkout when empty
+- Confirmation page shows an order number and a link to the order details
+- Order details show status Pending after checkout
+- Credit card payment with invalid details is rejected with a message
+- The order contents on the confirm step match the cart
+- Re-order and Cancel order buttons appear on the order details page
