@@ -7,9 +7,9 @@
 | Project | Enterprise E-Commerce Quality Engineering Framework |
 | Application under test | nopCommerce 4.90.3 |
 | Author | Christopher Lebrias |
-| Version | 0.1 |
-| Date | 2026-12-09 |
-| Status | Draft |
+| Version | 1.0 |
+| Date | 2026-12-11 |
+| Status | Final |
 
 ## 2. Purpose
 
@@ -63,10 +63,20 @@ Testing effort is prioritized by risk, so the areas where a failure costs the bu
 | R2 | Unauthorized access to admin functions or to other customers' orders | Medium | High | High | Role-based access checks for guest, customer and administrator |
 | R3 | Checkout cannot be completed | Medium | High | High | Full guest and registered checkout in the smoke suite |
 | R4 | Invalid input accepted or mishandled (quantities, addresses, search) | High | Medium | Medium | Negative, boundary and data-driven tests |
-| R5 | Admin edits leave an order inconsistent (observed: total not updated after a quantity change) | Medium | Medium | Medium | Admin order edit scenarios with database validation |
+| R5 | Admin edits leave an order inconsistent (observed in exploratory session 02: order total unchanged after an item quantity change) | Medium | High | High | Admin order edit scenarios with database validation |
 | R6 | Account and session handling errors (login, logout, session expiry) | Medium | Medium | Medium | Authentication tests |
 
-### 5.2 Effect on test priority
+### 5.2 Priority matrix
+
+Priority is determined from likelihood and impact using the matrix below.
+
+| Likelihood \ Impact | Low | Medium | High |
+| --- | --- | --- | --- |
+| High | Medium | Medium | High |
+| Medium | Low | Medium | High |
+| Low | Low | Low | Medium |
+
+### 5.3 Effect on test priority
 
 | Priority | Treatment |
 | --- | --- |
@@ -121,3 +131,80 @@ The risk register is reviewed after each exploratory session and after each sign
 ### 7.3 Baseline and reset
 
 The baseline is a fresh installation with the sample catalog. If the data becomes inconsistent, the environment is rebuilt from the compose file and reinstalled.
+
+## 8. Entry and exit criteria
+
+### 8.1 Entry criteria
+
+- The test environment is running from docker/docker-compose.yml and the storefront and admin area respond.
+- The application version matches the pinned version in the compose file.
+- Configuration is provided through environment variables.
+- The smoke suite passes before the regression suite is executed.
+
+### 8.2 Exit criteria
+
+- All smoke tests pass.
+- All High priority scenarios are automated and executed.
+- Every failed test has been analyzed and classified as an application defect, a test defect or an environment issue.
+- No Critical or High severity defect remains open without a documented decision.
+- The test summary report is produced and test evidence is stored.
+
+## 9. Defect management
+
+nopCommerce is a third-party product, so defects are documented and classified but not fixed by this project. Behavior that matches the documented design is recorded as "by design" and is not reported as a defect.
+
+### 9.1 Severity
+
+| Severity | Definition |
+| --- | --- |
+| Critical | Core flow blocked (for example checkout cannot be completed) or incorrect money amounts are stored |
+| High | Major function fails, or access control is bypassed, with no workaround |
+| Medium | Function fails but a workaround exists, or incorrect handling of invalid input |
+| Low | Cosmetic issue or minor inconvenience |
+
+### 9.2 Lifecycle
+
+New, Confirmed, Retested, Closed. A report can also end as Rejected (not reproducible or by design) or be Reopened if a retest fails.
+
+### 9.3 Defect report content
+
+Each report has an ID (BUG-001 and so on), a title, the environment and version, steps to reproduce, expected result, actual result, severity, evidence (screenshot or trace) and status. Reports are stored in docs/defects.
+
+## 10. Tools, automation approach and reporting
+
+### 10.1 Tools
+
+| Area | Tool |
+| --- | --- |
+| Language | Python |
+| Browser and API automation | Playwright for Python |
+| Test runner | Pytest with pytest-playwright |
+| Database access | PostgreSQL and a Python database driver |
+| Reports | pytest-html and Allure |
+| Version control | Git and GitHub |
+| CI/CD | GitHub Actions |
+| Environment | Docker and Docker Compose |
+
+### 10.2 Automation approach
+
+- Page Object Model separates page interaction from test logic.
+- Tests are independent and create their own data.
+- Waiting relies on Playwright auto-waiting and explicit conditions, not fixed delays.
+- Pytest markers group tests: smoke, regression, api, db and negative.
+- Failed UI tests keep a screenshot and a Playwright trace.
+- Test code follows a consistent naming convention and is reviewed through pull requests.
+
+### 10.3 Reporting and deliverables
+
+- Test results are produced as HTML and Allure reports after each run.
+- Screenshots and traces of failed tests are stored as CI artifacts.
+- QA documents are kept in the docs folder: test plan, scenarios, test cases, traceability matrix, defect reports, execution report and summary report.
+
+## 11. Assumptions and open decisions
+
+| ID | Item | Status |
+| --- | --- | --- |
+| A1 | Core nopCommerce has no REST API. API tests will use the official Web API plugin if its license allows use in a local test environment; otherwise they will use the storefront HTTP endpoints. | Open, to be decided before the API test phase |
+| A2 | Database validation depends on the nopCommerce schema in PostgreSQL. Tables are inspected before any query is written. | Open |
+| A3 | Cross-browser execution is added after the Chromium suite is stable. | Planned |
+| A4 | A fresh nopCommerce installation currently needs the installation wizard. CI will need the installation scripted or a prepared database. | Open |
