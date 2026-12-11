@@ -7,7 +7,7 @@
 | Project | Enterprise E-Commerce Quality Engineering Framework |
 | Application under test | nopCommerce 4.90.3 |
 | Author | Christopher Lebrias |
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-11 |
 | Status | Draft |
 
@@ -76,6 +76,60 @@
 | SC-06-08 | Adding a product to an existing order is reflected in the order total | Medium | UI, database | S02 r45 |
 | SC-06-09 | The order data stored in the database matches the order shown in the admin | High | Database | S02 r35, r37 |
 
-## 7. Features still to be covered
+## 7. F-01 Registration and login
 
-Scenarios for F-01, F-05, F-07, F-08 and F-09 will be added after exploratory session 03.
+| ID | Scenario | Priority | Type | Source |
+| --- | --- | --- | --- | --- |
+| SC-01-01 | A visitor registers with valid details, sees the registration completed page and is logged in after Continue | Medium | UI, smoke | S03 r3, r10 |
+| SC-01-02 | Registering with empty required fields shows a message for each required field | Medium | UI, negative | S03 r2 |
+| SC-01-03 | Registering with an email that already exists is rejected with a message | Medium | UI, negative | S03 r4 |
+| SC-01-04 | Registering with an invalid email format is rejected with a message | Medium | UI, negative, data-driven | S03 r5 |
+| SC-01-05 | Password length limits are enforced at 5, 6, 64 and 65 characters | Medium | UI, negative, data-driven | S03 r7, r8 |
+| SC-01-06 | Registering with a confirmation password that does not match is rejected | Medium | UI, negative | S03 r9 |
+| SC-01-07 | Logging in with valid credentials shows My account and Log out in the header | Medium | UI, smoke | S03 r16 |
+| SC-01-08 | Logging in with a wrong password shows the credentials message | Medium | UI, negative | S03 r13 |
+| SC-01-09 | Logging in with an unregistered email shows the "No customer account found" message | Medium | UI, negative | S03 r14 |
+| SC-01-10 | Logging in with empty fields shows the email required message | Medium | UI, negative | S03 r15 |
+| SC-01-11 | Logging out returns the customer to the logged-out storefront | Medium | UI | S03 r12 |
+| SC-01-12 | Spaces around the email are ignored at login, and spaces in the password are treated as characters | Low | UI, negative, data-driven | S03 r18, r19 |
+| SC-01-13 | Remember me keeps the customer logged in after the browser is closed and reopened | Low | UI | Planned |
+
+## 8. F-05 Registered customer checkout
+
+| ID | Scenario | Priority | Type | Source |
+| --- | --- | --- | --- | --- |
+| SC-05-01 | A registered customer completes checkout with Check / Money Order and receives an order number | High | UI, smoke | S03 r25, r27 |
+| SC-05-02 | A new order appears in My account > Orders with status Pending and the correct total | High | UI | S03 r28 |
+| SC-05-03 | Addresses from a previous order can be selected on a later checkout | Medium | UI | S03 r26 |
+| SC-05-04 | A customer sees only their own orders in My account > Orders | High | UI | S03 r30 |
+| SC-05-05 | The stored order total equals the sum of price times quantity plus shipping and tax | High | UI, database | S03 r27 |
+| SC-05-06 | The order time shown to the customer matches the time shown in the admin area | Low | UI | S03 r29 |
+
+## 9. F-09 Roles and access control
+
+| ID | Scenario | Priority | Type | Source |
+| --- | --- | --- | --- | --- |
+| SC-09-01 | A guest who opens the admin address is redirected to the login page and sees no admin content | High | UI, negative | S03 r20 |
+| SC-09-02 | A registered customer who opens the admin address does not see the admin area | High | UI, negative | S03 r21 |
+| SC-09-03 | A customer who opens the address of another customer's order does not see any order information | High | UI, negative | S03 r23, r31, r32 |
+| SC-09-04 | The administrator can log in and reach the admin area | High | UI, smoke | Planned |
+| SC-09-05 | Admin sub-pages for orders, customers and products are not reachable by a guest or a customer | High | UI, negative | Planned |
+
+## 10. Features still to be covered
+
+Scenarios for F-07 (admin product management) and F-08 (admin customer management) will be added after exploratory session 04.
+
+## 11. Coverage summary
+
+| Feature | Scenarios |
+| --- | --- |
+| F-01 Registration and login | 13 |
+| F-02 Catalog navigation and search | 10 |
+| F-03 Shopping cart | 12 |
+| F-04 Guest checkout | 8 |
+| F-05 Registered customer checkout | 6 |
+| F-06 Order processing in the admin area | 9 |
+| F-07 Admin product management | To be added |
+| F-08 Admin customer management | To be added |
+| F-09 Roles and access control | 5 |
+| Total | 63 |
