@@ -14,7 +14,7 @@ Explore the product page, shopping cart and guest checkout flow to understand th
 | Tester | Christopher Lebrias |
 | Date | 2026-12-09 |
 | Time box | 20 minutes |
-| Browser | |
+| Browser | Brave 1.100.62 |
 
 ## Areas covered
 
