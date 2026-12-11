@@ -75,3 +75,49 @@ Testing effort is prioritized by risk, so the areas where a failure costs the bu
 | Low | Covered by exploratory testing, automated if time allows |
 
 The risk register is reviewed after each exploratory session and after each significant defect.
+
+## 6. Test environments
+
+| Environment | Purpose | Configuration |
+| --- | --- | --- |
+| Local | Test development and debugging | nopCommerce 4.90.3 and PostgreSQL 17 in Docker Compose on the tester's machine; storefront at http://localhost:8080, database exposed on localhost port 5433 |
+| CI | Automated execution on every push and pull request | GitHub Actions runner starting the same Docker Compose stack (planned) |
+
+### 6.1 Environment rules
+
+- The environment is defined in docker/docker-compose.yml and can be rebuilt from the repository.
+- The application version is pinned. Test results are only comparable between runs of the same version.
+- Settings such as URLs, ports and credentials are read from environment variables. The repository contains only .env.example, never real values.
+- The public nopCommerce demo is used for manual exploration only. It is shared and reset periodically, so automated tests do not run against it.
+
+### 6.2 Browsers
+
+| Phase | Browsers |
+| --- | --- |
+| Initial development and CI | Chromium |
+| Cross-browser stage | Chromium, Firefox and WebKit |
+
+## 7. Test data management
+
+### 7.1 Principles
+
+- Each test creates the data it needs and does not depend on data left by another test or on a specific run order.
+- All data is synthetic. No real names, emails, addresses or payment details are used, because the repository is public.
+- Values that must be unique, such as customer emails, are generated for each test run.
+- Data is created through the quickest reliable route (HTTP requests or database setup where the application supports it), and through the UI only when the UI itself is what is being tested.
+- The administrator credentials come from environment variables.
+
+### 7.2 Data categories
+
+| Category | Source | Notes |
+| --- | --- | --- |
+| Administrator account | Environment variables | Created during installation of the test environment |
+| Registered customers | Generated per test | Unique email, fixed test password from configuration |
+| Products | Sample catalog installed with the application | For example, Apple MacBook Pro with a minimum order quantity of 2 |
+| Addresses | Static files in the test_data folder | Synthetic values |
+| Payment | Check / Money Order only | Card payments are out of scope |
+| Orders | Created by the test that needs them | Existing orders are never reused |
+
+### 7.3 Baseline and reset
+
+The baseline is a fresh installation with the sample catalog. If the data becomes inconsistent, the environment is rebuilt from the compose file and reinstalled.
